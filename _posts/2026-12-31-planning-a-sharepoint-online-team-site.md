@@ -76,7 +76,7 @@ toc:
     </div>
     <p class="choice-footnote">These are starting points. Your tenant's policies and connected services may affect the final setup.</p>
   </div>
-  <p>Microsoft describes team sites as collaboration spaces and communication sites as a way to broadcast news and status. A team site is commonly connected to a Microsoft 365 group. For Teams-connected sites, Microsoft recommends managing membership through Teams for the simplest experience. Communication sites use the SharePoint Owners, Members, and Visitors groups. Read [Microsoft’s permissions guidance](https://learn.microsoft.com/en-us/sharepoint/modern-experience-sharing-permissions) before deciding how access should work.</p>
+  <p>Microsoft describes team sites as collaboration spaces and communication sites as a way to broadcast news and status. A team site is commonly connected to a Microsoft 365 group. For Teams-connected sites, Microsoft recommends managing membership through Teams for the simplest experience. Communication sites use the SharePoint Owners, Members, and Visitors groups. Read <a href="https://learn.microsoft.com/en-us/sharepoint/modern-experience-sharing-permissions">Microsoft’s permissions guidance</a> before deciding how access should work.</p>
 </section>
 
 <section class="article-step reveal" id="navigation">
