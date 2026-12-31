@@ -3,7 +3,7 @@ description: Practical notes and guides about SharePoint Online.
 url: "https://iam-shafishaik.github.io"
 baseurl: "/tech"
 markdown: kramdown
-permalink: /:categories/:year/:month/:day/:title/
+permalink: /:year/:month/:day/:title/
 exclude:
   - README.md
   - _templates
