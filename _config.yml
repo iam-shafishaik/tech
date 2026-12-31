@@ -1,0 +1,9 @@
+title: SharePoint Tech Notes
+description: Practical notes and guides about SharePoint Online.
+url: ""
+baseurl: ""
+markdown: kramdown
+permalink: /:categories/:year/:month/:day/:title/
+exclude:
+  - README.md
+  - _templates
