@@ -137,8 +137,8 @@
       count.textContent = `${complete} OF ${checks.length} COMPLETE`;
       progress.style.width = `${percent}%`;
       finish.textContent = complete === checks.length
-        ? "You're ready to share the site with confidence."
-        : "A thoughtful launch starts with a few clear decisions.";
+        ? (checklist.dataset.checkComplete || "You're ready to share the site with confidence.")
+        : (checklist.dataset.checkIncomplete || "A thoughtful launch starts with a few clear decisions.");
     };
     checks.forEach((check) => check.addEventListener("change", updateChecklist));
     updateChecklist();
