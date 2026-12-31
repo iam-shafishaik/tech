@@ -12,7 +12,7 @@ A Jekyll-based GitHub Pages starter site for publishing SharePoint Online articl
 
 ## Write an article
 
-Copy `_templates/sharepoint-post-template.md` into `_posts` and name it using `YYYY-MM-DD-your-article-title.md`. Replace the front matter and sections with your article, then push the change to `main`. The site rebuilds and deploys automatically.
+Copy `_templates/sharepoint-post-template.md` into `_posts` and name it using the `YYYY-MM-DD-your-article-title.md` format. Replace the front matter and sections with your article, then push the change to `main`. The site rebuilds and deploys automatically.
 
 ## Before publishing
 

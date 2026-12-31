@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<article class="article-shell">
+  <header class="article-hero reveal">
+    <a class="article-breadcrumb" href="{{ '/' | relative_url }}">FIELD NOTES <span aria-hidden="true">/</span> SHAREPOINT ONLINE</a>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="article-deck">{{ page.description | escape }}</p>
+    {% assign word_count = content | number_of_words %}
+    {% assign read_minutes = word_count | divided_by: 200.0 | ceil %}
+    <div class="article-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <span class="meta-divider"></span>
+      <span>{{ read_minutes }} min read</span>
+      {% for category in page.categories %}
+        <span class="article-tag">{{ category | escape }}</span>
+      {% endfor %}
+    </div>
+  </header>
+  <div class="article-body">
+    {{ content }}
+    <div class="article-signoff">
+      <span class="signoff-mark" aria-hidden="true">S</span>
+      <p>One useful note at a time.<br><a href="{{ '/' | relative_url }}">Back to the field guide <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </div>
+</article>

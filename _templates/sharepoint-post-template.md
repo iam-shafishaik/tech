@@ -1,8 +1,10 @@
 ---
-layout: default
+layout: post
 title: "Replace with an article title"
 date: YYYY-MM-DD
 description: "A one-sentence summary for the article list."
+categories:
+  - SharePoint Online
 ---
 
 ## The problem
