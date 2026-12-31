@@ -695,3 +695,78 @@ h1, h2, h3 { margin-top: 0; font-family: "Segoe UI", "Helvetica Neue", sans-seri
   .hero-art-orbit-one, .hero-art-orbit-two, .hero-art-core, .hero-art-node, .hero-art-spark { animation: none; }
   .choice-panel { animation: none; }
 }
+
+.article-meta { font-size: 12px; }
+.article-tag { font-size: 10px; }
+.article-reading-layout { grid-template-columns: 220px minmax(0, 780px); }
+.sidebar-title { font-size: 10px; }
+.article-contents a { font-size: 12px; line-height: 1.55; }
+.sidebar-note p { font-size: 11px; }
+.article-body p, .article-body li { font-size: 16px; line-height: 1.82; }
+.article-body .article-opening > p { font-size: 18px; line-height: 1.75; }
+.opening-label, .step-kicker, .example-label, .checklist-label, .takeaway-label { font-size: 10px; }
+.opening-stats b { font-size: 16px; }
+.opening-stats span { font-size: 11px; }
+.step-number { width: 42px; height: 42px; font-size: 13px; }
+.article-body .step-heading h2 { font-size: clamp(25px, 3.2vw, 32px); }
+.prompt-grid span, .map-label { font-size: 9px; }
+.prompt-grid b { font-size: 15px; }
+.article-body .prompt-grid p { font-size: 14px; line-height: 1.7; }
+.article-body .example-card p { font-size: 16px; }
+.choice-header { font-size: 10px; }
+.choice-hint { font-size: 9px; }
+.choice-tab { min-height: 43px; font-size: 13px; }
+.choice-type { font-size: 10px; }
+.article-body .choice-panel h3 { font-size: 22px; }
+.article-body .choice-panel p { font-size: 15px; line-height: 1.7; }
+.choice-footer { font-size: 11px; }
+.article-body .choice-footnote { font-size: 12px !important; line-height: 1.6 !important; }
+.map-icon { width: 34px; height: 34px; font-size: 17px; }
+.map-card h3 { font-size: 18px; }
+.article-body .map-card p { font-size: 14px; line-height: 1.7; }
+.tip-strip > span { font-size: 9px; }
+.article-body .tip-strip p { font-size: 14px; line-height: 1.7; }
+.role-glyph { width: 36px; height: 36px; font-size: 18px; }
+.role-index, .role-access { font-size: 9px; }
+.role-card h3 { font-size: 17px; }
+.article-body .role-card p { font-size: 14px; line-height: 1.7; }
+.article-body .permission-note p { font-size: 14px; line-height: 1.75; }
+.article-body .launch-sequence p { font-size: 14px; }
+.launch-sequence span, .checklist-progress > span, .check-number { font-size: 10px; }
+.article-body .checklist-top h3 { font-size: 19px; }
+.check-copy { font-size: 14px; line-height: 1.55; }
+.article-body .checklist-finish { font-size: 12px; }
+.takeaway-label { font-size: 10px; }
+.article-body .article-takeaway p { font-size: 16px; line-height: 1.75; }
+.article-body .article-references h2 { font-size: 24px; }
+.article-references > a { font-size: 13px; }
+.article-body .reference-note { font-size: 12px; line-height: 1.7; }
+.article-body .article-signoff p { font-size: 12px; }
+.section-intro { font-size: 15px; }
+.post-card h3 { font-size: 21px; }
+.post-card .post-description { font-size: 14px; line-height: 1.7; }
+.post-date { font-size: 12px; }
+.read-link { font-size: 12px; }
+.filter-chip { font-size: 12px; }
+.search-box input { font-size: 13px; }
+.empty-copy > p:not(.eyebrow) { font-size: 14px; line-height: 1.75; }
+.hero-footnote { font-size: 11px; }
+.text-link { font-size: 14px; }
+.button { font-size: 13px; }
+.footer-inner p, .footer-link { font-size: 12px; }
+
+@media (max-width: 900px) {
+  .article-reading-layout { grid-template-columns: 185px minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 680px) {
+  .article-body p, .article-body li { font-size: 16px; line-height: 1.8; }
+  .article-body .article-opening > p { font-size: 17px; }
+  .article-contents a { font-size: 12px; }
+  .prompt-grid b { font-size: 15px; }
+  .article-body .prompt-grid p, .article-body .map-card p, .article-body .role-card p { font-size: 14px; }
+  .choice-tab { font-size: 12px; }
+  .article-body .choice-panel p { font-size: 15px; }
+  .post-card .post-description { font-size: 14px; }
+  .footer-inner p, .footer-link { font-size: 11px; }
+  .check-copy { font-size: 13px; }
+}
