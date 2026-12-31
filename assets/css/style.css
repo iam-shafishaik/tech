@@ -742,6 +742,21 @@ h1, h2, h3 { margin-top: 0; font-family: "Segoe UI", "Helvetica Neue", sans-seri
 .article-references > a { font-size: 13px; }
 .article-body .reference-note { font-size: 12px; line-height: 1.7; }
 .article-body .article-signoff p { font-size: 12px; }
+.scope-map { margin: 22px 0; padding: 14px; display: grid; grid-template-columns: 1fr 24px 1fr 24px 1fr; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.scope-map > div { min-height: 88px; padding: 11px; display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--line); border-radius: 9px; background: linear-gradient(140deg, var(--surface), var(--surface-soft)); }
+.scope-map > div > span { color: var(--accent); font-size: 9px; font-weight: 850; }
+.scope-map b { margin-top: 4px; color: var(--ink); font-size: 14px; }
+.scope-map small { margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+.scope-map > i { color: var(--accent); font-size: 18px; font-style: normal; text-align: center; }
+.link-type-grid { margin: 22px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.link-type { min-height: 200px; padding: 15px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); }
+.link-type > span { color: var(--accent); font-size: 9px; font-weight: 850; letter-spacing: .1em; }
+.article-body .link-type h3 { margin: 9px 0 7px; color: var(--ink); font-size: 17px; line-height: 1.3; }
+.article-body .link-type p { margin: 0 0 12px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.link-type > b { color: var(--ink); font-size: 11px; }
+.link-anyone { border-top: 3px solid #ee8b78; }
+.link-org { border-top: 3px solid #8a84f4; }
+.link-specific { border-top: 3px solid #4bb7aa; }
 .section-intro { font-size: 15px; }
 .post-card h3 { font-size: 21px; }
 .post-card .post-description { font-size: 14px; line-height: 1.7; }
@@ -768,5 +783,9 @@ h1, h2, h3 { margin-top: 0; font-family: "Segoe UI", "Helvetica Neue", sans-seri
   .article-body .choice-panel p { font-size: 15px; }
   .post-card .post-description { font-size: 14px; }
   .footer-inner p, .footer-link { font-size: 11px; }
+  .scope-map { grid-template-columns: 1fr; }
+  .scope-map > i { transform: rotate(0deg); }
+  .link-type-grid { grid-template-columns: 1fr; }
+  .link-type { min-height: 0; }
   .check-copy { font-size: 13px; }
 }
