@@ -82,4 +82,85 @@
       hero.style.setProperty("--shift-y", "0px");
     });
   }
+
+  const progressBar = document.querySelector(".reading-progress");
+  if (progressBar) {
+    const progressFill = progressBar.querySelector("span");
+    const updateReadingProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+      progressFill.style.width = `${progress}%`;
+      progressBar.setAttribute("aria-valuenow", String(Math.round(progress)));
+    };
+    window.addEventListener("scroll", updateReadingProgress, { passive: true });
+    updateReadingProgress();
+  }
+
+  const choiceTool = document.querySelector("[data-site-choice]");
+  if (choiceTool) {
+    const tabs = Array.from(choiceTool.querySelectorAll("[data-goal]"));
+    const panels = Array.from(choiceTool.querySelectorAll("[data-panel]"));
+    const selectGoal = (selectedTab) => {
+      const goal = selectedTab.dataset.goal;
+      tabs.forEach((tab) => {
+        const selected = tab === selectedTab;
+        tab.classList.toggle("is-active", selected);
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.panel !== goal;
+      });
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectGoal(tab));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const offset = event.key === "ArrowRight" ? 1 : -1;
+        const nextTab = tabs[(index + offset + tabs.length) % tabs.length];
+        selectGoal(nextTab);
+        nextTab.focus();
+      });
+    });
+  }
+
+  const checklist = document.querySelector("[data-launch-checklist]");
+  if (checklist) {
+    const checks = Array.from(checklist.querySelectorAll("[data-launch-check]"));
+    const count = checklist.querySelector("[data-check-count]");
+    const progress = checklist.querySelector("[data-check-progress]");
+    const finish = checklist.querySelector("[data-check-finish]");
+    const updateChecklist = () => {
+      const complete = checks.filter((check) => check.checked).length;
+      const percent = checks.length ? (complete / checks.length) * 100 : 0;
+      count.textContent = `${complete} OF ${checks.length} COMPLETE`;
+      progress.style.width = `${percent}%`;
+      finish.textContent = complete === checks.length
+        ? "You're ready to share the site with confidence."
+        : "A thoughtful launch starts with a few clear decisions.";
+    };
+    checks.forEach((check) => check.addEventListener("change", updateChecklist));
+    updateChecklist();
+  }
+
+  const tocLinks = Array.from(document.querySelectorAll("[data-toc-link]"));
+  const tocSections = tocLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+  if (tocSections.length && "IntersectionObserver" in window) {
+    const tocObserver = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (!visible) return;
+      tocLinks.forEach((link) => {
+        const active = link.hash === `#${visible.target.id}`;
+        link.classList.toggle("is-active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+    tocSections.forEach((section) => tocObserver.observe(section));
+  }
 })();

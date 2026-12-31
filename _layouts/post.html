@@ -2,26 +2,61 @@
 layout: default
 ---
 <article class="article-shell">
+  <div class="reading-progress" role="progressbar" aria-label="Article reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span></span>
+  </div>
   <header class="article-hero reveal">
-    <a class="article-breadcrumb" href="{{ '/' | relative_url }}">FIELD NOTES <span aria-hidden="true">/</span> SHAREPOINT ONLINE</a>
-    <h1>{{ page.title | escape }}</h1>
-    <p class="article-deck">{{ page.description | escape }}</p>
-    {% assign word_count = content | number_of_words %}
-    {% assign read_minutes = word_count | divided_by: 200.0 | ceil %}
-    <div class="article-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-      <span class="meta-divider"></span>
-      <span>{{ read_minutes }} min read</span>
-      {% for category in page.categories %}
-        <span class="article-tag">{{ category | escape }}</span>
-      {% endfor %}
+    <div class="article-hero-copy">
+      <a class="article-breadcrumb" href="{{ '/' | relative_url }}">FIELD NOTES <span aria-hidden="true">/</span> SHAREPOINT ONLINE</a>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="article-deck">{{ page.description | escape }}</p>
+      {% assign word_count = content | number_of_words %}
+      {% assign read_minutes = word_count | divided_by: 200.0 | ceil %}
+      <div class="article-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        <span class="meta-divider"></span>
+        <span>{{ read_minutes }} min read</span>
+        {% for category in page.categories %}
+          <span class="article-tag">{{ category | escape }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="article-hero-art" aria-hidden="true">
+      <div class="hero-art-orbit hero-art-orbit-one"></div>
+      <div class="hero-art-orbit hero-art-orbit-two"></div>
+      <div class="hero-art-core"><span>SP</span><small>WORKSPACE</small></div>
+      <div class="hero-art-node hero-art-node-one"><span class="node-glyph">01</span><span>PEOPLE</span></div>
+      <div class="hero-art-node hero-art-node-two"><span class="node-glyph">02</span><span>CONTENT</span></div>
+      <div class="hero-art-node hero-art-node-three"><span class="node-glyph">03</span><span>CONTEXT</span></div>
+      <span class="hero-art-spark hero-art-spark-one">✳</span>
+      <span class="hero-art-spark hero-art-spark-two">✦</span>
     </div>
   </header>
-  <div class="article-body">
-    {{ content }}
-    <div class="article-signoff">
-      <span class="signoff-mark" aria-hidden="true">S</span>
-      <p>One useful note at a time.<br><a href="{{ '/' | relative_url }}">Back to the field guide <span aria-hidden="true">↗</span></a></p>
+  <div class="article-reading-layout">
+    {% if page.toc %}
+      <aside class="article-sidebar" aria-label="Article navigation">
+        <div class="article-contents">
+          <p class="sidebar-title">IN THIS FIELD NOTE</p>
+          <nav aria-label="On this page">
+            <ol>
+              {% for item in page.toc %}
+                <li><a href="#{{ item.id }}" data-toc-link>{{ item.title | escape }}</a></li>
+              {% endfor %}
+            </ol>
+          </nav>
+          <div class="sidebar-note">
+            <span class="sidebar-note-icon" aria-hidden="true">✦</span>
+            <p>Design for the work.<br><b>Build for the people.</b></p>
+          </div>
+        </div>
+      </aside>
+    {% endif %}
+    <div class="article-body">
+      {{ content }}
+      <div class="article-signoff">
+        <span class="signoff-mark" aria-hidden="true">S</span>
+        <p>One useful note at a time.<br><a href="{{ '/' | relative_url }}">Back to the field guide <span aria-hidden="true">↗</span></a></p>
+      </div>
     </div>
   </div>
 </article>
