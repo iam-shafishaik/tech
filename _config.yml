@@ -1,7 +1,7 @@
 title: SharePoint Tech Notes
 description: Practical notes and guides about SharePoint Online.
-url: ""
-baseurl: ""
+url: "https://iam-shafishaik.github.io"
+baseurl: "/tech"
 markdown: kramdown
 permalink: /:categories/:year/:month/:day/:title/
 exclude:
